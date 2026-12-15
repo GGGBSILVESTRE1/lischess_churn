@@ -2,12 +2,8 @@
 -- Cada partida vira duas linhas (perspectiva das brancas e das negras) e depois
 -- ficam só as linhas cujo `player` pertence à amostra da ingestão.
 --
--- Rodar a partir da raiz do projeto (o caminho dos Parquet é relativo):
 --   duckdb churn.duckdb < sql/01_jogadores.sql
 -- Entrada: data/raw/games_AAAA-MM.parquet (um arquivo por mês, gerado pela ingestão).
-
-CREATE OR REPLACE VIEW games AS
-SELECT * FROM read_parquet('data/raw/games_*.parquet');
 
 CREATE OR REPLACE TABLE player_games AS
 WITH long AS (

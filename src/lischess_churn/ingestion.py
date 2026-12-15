@@ -25,6 +25,7 @@ import time
 import shutil
 from dataclasses import dataclass
 from pathlib import Path
+from .config import RAW_DIR
 
 import duckdb
 
@@ -35,7 +36,7 @@ log = logging.getLogger(__name__)
 class IngestConfig:
     # Caminho do dataset no Hugging Face; partições no formato year=AAAA/month=MM
     hf_base: str = "hf://datasets/Lichess/standard-chess-games/data"
-    output_dir: Path = Path("data/raw")
+    output_dir: Path = RAW_DIR
     # Porcentagem de jogadores na amostra (0-100). Comece pequeno e meça.
     sample_pct: int = 2
     # Limite do HF: 5000 requisições / 5 min com token. Medido: ~241 requisições por arquivo.
